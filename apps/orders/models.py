@@ -22,6 +22,7 @@ class Order(models.Model):
     created_at = models.DateTimeField("Создан", auto_now_add=True)
     class Meta:
         ordering = ["-created_at"]
+        indexes = [models.Index(fields=["user", "-created_at"], name="order_user_created_idx")]
         verbose_name = "заказ"
         verbose_name_plural = "Заказы"
     def __str__(self): return f"Заказ №{self.pk}"

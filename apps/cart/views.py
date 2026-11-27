@@ -7,7 +7,7 @@ from .models import Cart, CartItem
 @login_required
 def cart_detail(request):
     cart, _ = Cart.objects.get_or_create(user=request.user)
-    items = cart.items.select_related("product")
+    items = cart.items.select_related("product__category")
     total = sum((item.subtotal for item in items), start=0)
     return render(request, "cart/cart.html", {"cart": cart, "items": items, "total": total})
 

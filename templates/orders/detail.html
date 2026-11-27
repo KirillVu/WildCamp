@@ -1,1 +1,12 @@
-{% extends "base.html" %}{% block content %}<section class="section container narrow"><span class="eyebrow">ЗАКАЗ №{{ order.pk }}</span><h1>Спасибо за заказ!</h1><p>Статус: {{ order.get_status_display }}</p>{% for item in order.items.all %}<div class="cart-row"><span>{{ item.product_name }} × {{ item.quantity }}</span><strong>{{ item.price }} ₽</strong></div>{% endfor %}<h2>Итого: {{ order.total_price }} ₽</h2><a href="{% url 'order_history' %}" class="text-link">К истории заказов</a></section>{% endblock %}
+{% extends "base.html" %}
+{% load product_extras %}
+{% block content %}<section class="section container narrow-wide">
+<nav class="breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="{% url 'profile' %}">Профиль</a></li><li><a href="{% url 'order_history' %}">История заказов</a></li><li><span aria-current="page">Заказ №{{ order.pk }}</span></li></ol></nav>
+<span class="eyebrow">ЗАКАЗ №{{ order.pk }}</span><h1>Спасибо за заказ!</h1>
+<p><span class="badge badge-{{ order.status }}">{{ order.get_status_display }}</span> <span class="muted">от {{ order.created_at|date:"d.m.Y, H:i" }}</span></p>
+<div class="panel"><h2>Состав заказа</h2>
+{% for item in order.items.all %}<div class="summary-row"><span>{{ item.product_name }} × {{ item.quantity }}</span><strong>{{ item.price|rub }}</strong></div>{% endfor %}
+<div class="summary-row summary-total"><span>Итого</span><strong>{{ order.total_price|rub }}</strong></div></div>
+<div class="panel"><h2>Доставка и оплата</h2>
+<dl class="info-dl"><dt>Получатель</dt><dd>{{ order.full_name }}</dd><dt>Телефон</dt><dd>{{ order.phone }}</dd><dt>Адрес</dt><dd>{{ order.delivery_address }}</dd><dt>Доставка</dt><dd>{{ order.delivery_method }}</dd><dt>Оплата</dt><dd>{{ order.payment_method }}</dd></dl></div>
+<a href="{% url 'order_history' %}" class="text-link">← К истории заказов</a></section>{% endblock %}

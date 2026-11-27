@@ -47,7 +47,9 @@ def checkout(request):
             return redirect("order_detail", pk=order.pk)
         except ValueError as exc:
             messages.error(request, str(exc))
-    return render(request, "orders/checkout.html", {"form": form, "items": cart.items.select_related("product")})
+    items = list(cart.items.select_related("product__category"))
+    total = sum((line.subtotal for line in items), Decimal("0.00"))
+    return render(request, "orders/checkout.html", {"form": form, "items": items, "total": total})
 
 from django.db.models import F as models_f
 

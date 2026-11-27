@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="section container narrow prose">
+  <span class="eyebrow">WILD CAMP</span>
+  <h1>Контакты</h1>
+  <p>Мы отвечаем на вопросы о товарах, заказах, доставке и возврате.</p>
+  <dl class="contact-list">
+    <dt>Телефон</dt><dd><a href="tel:+78000000000">+7 (800) 000-00-00</a></dd>
+    <dt>Электронная почта</dt><dd><a href="mailto:info@wildcamp.example">info@wildcamp.example</a></dd>
+    <dt>Адрес</dt><dd>г. Ульяновск, ул. Примерная, д. 1</dd>
+    <dt>Режим работы</dt><dd>Ежедневно с 9:00 до 20:00 (по московскому времени)</dd>
+  </dl>
+  <p>Перед обращением по заказу подготовьте его номер: он указан в <a href="{% url 'order_history' %}">истории заказов</a> личного кабинета.</p>
+  <p class="note">Контактные данные демонстрационные. Для реального магазина здесь указываются полное наименование организации, ИНН, ОГРН и адрес продавца.</p>
+</article>
+{% endblock %}

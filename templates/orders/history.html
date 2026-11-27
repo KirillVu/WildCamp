@@ -1,1 +1,5 @@
-{% extends "base.html" %}{% block content %}<section class="section container"><h1>История заказов</h1>{% for order in orders %}<a class="order-row" href="{% url 'order_detail' order.pk %}"><strong>Заказ №{{ order.pk }}</strong><span>{{ order.get_status_display }}</span><span>{{ order.total_price }} ₽</span></a>{% empty %}<p>Заказов пока нет.</p>{% endfor %}</section>{% endblock %}
+{% extends "base.html" %}
+{% load product_extras %}
+{% block content %}<section class="section container narrow-wide"><nav class="breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="{% url 'profile' %}">Профиль</a></li><li><span aria-current="page">История заказов</span></li></ol></nav><h1>История заказов</h1>
+{% for order in orders %}<a class="order-card" href="{% url 'order_detail' order.pk %}"><div><strong>Заказ №{{ order.pk }}</strong><span class="muted">{{ order.created_at|date:"d.m.Y, H:i" }}</span></div><span class="badge badge-{{ order.status }}">{{ order.get_status_display }}</span><strong class="price">{{ order.total_price|rub }}</strong></a>
+{% empty %}<div class="empty-state">{% include "includes/icon.html" with name="package" %}<p>Заказов пока нет.</p><a class="button button-dark" href="{% url 'catalog' %}">Перейти в каталог</a></div>{% endfor %}</section>{% endblock %}

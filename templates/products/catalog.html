@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% block title %}{% if current_category %}{{ current_category.name }}{% else %}Каталог{% endif %} — WILD CAMP{% endblock %}
 {% block content %}
 <section class="section container catalog-page">
+  {% include "includes/breadcrumbs.html" %}
   <div class="page-heading">
     <span class="eyebrow">КАТАЛОГ</span>
     <h1>{% if current_category %}{{ current_category.name }}{% else %}Все товары{% endif %}</h1>

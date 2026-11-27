@@ -1,4 +1,7 @@
 from django.db import models
+from django.urls import reverse
+
+from .images import optimize_field
 from django.core.validators import MinValueValidator
 from django.utils.text import slugify
 
@@ -17,7 +20,11 @@ class Category(models.Model):
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = slugify(self.name, allow_unicode=True)
+        optimize_field(self, "image")
         super().save(*args, **kwargs)
+
+    def get_absolute_url(self):
+        return reverse("category", args=[self.slug])
 
     def __str__(self):
         return self.name
@@ -41,11 +48,20 @@ class Product(models.Model):
         verbose_name_plural = "Товары"
         ordering = ["-created_at"]
         constraints = [models.CheckConstraint(condition=models.Q(price__gte=0), name="product_price_nonnegative")]
+        # Индексы ускоряют выборку каталога: фильтр по активности с сортировкой по дате и цене
+        indexes = [
+            models.Index(fields=["is_active", "-created_at"], name="product_active_created_idx"),
+            models.Index(fields=["is_active", "price"], name="product_active_price_idx"),
+        ]
 
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = slugify(self.name, allow_unicode=True)
+        optimize_field(self, "image")
         super().save(*args, **kwargs)
+
+    def get_absolute_url(self):
+        return reverse("product_detail", args=[self.slug])
 
     def __str__(self):
         return self.name
@@ -61,3 +77,7 @@ class ProductImage(models.Model):
 
     def __str__(self):
         return f"Фото: {self.product.name}"
+
+    def save(self, *args, **kwargs):
+        optimize_field(self, "image")
+        super().save(*args, **kwargs)

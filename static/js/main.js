@@ -16,3 +16,21 @@ if (filtersForm && filtersToggle) {
     filtersToggle.setAttribute("aria-expanded", String(opened));
   });
 }
+
+// Переключатель светлой и тёмной темы
+const themeButton = document.querySelector(".theme-toggle");
+if (themeButton) {
+  const root = document.documentElement;
+  const isDark = () => {
+    const set = root.getAttribute("data-theme");
+    return set ? set === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  };
+  const sync = () => themeButton.setAttribute("aria-pressed", String(isDark()));
+  sync();
+  themeButton.addEventListener("click", () => {
+    const next = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("wildcamp-theme", next); } catch (e) { /* не сохраняем */ }
+    sync();
+  });
+}

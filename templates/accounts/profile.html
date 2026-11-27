@@ -1,1 +1,47 @@
-{% extends "base.html" %}{% block content %}<section class="section container narrow"><span class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</span><h1>Привет, {{ user.first_name|default:user.username }}!</h1><p>{{ user.email }}</p><div class="profile-links"><a href="{% url 'order_history' %}">История заказов →</a><a href="{% url 'favorites' %}">Избранное →</a><a href="{% url 'cart' %}">Корзина →</a></div></section>{% endblock %}
+{% extends "base.html" %}
+{% load product_extras %}
+{% block content %}
+<section class="section container profile-page">
+  <div class="profile-hero">
+    <div class="avatar" aria-hidden="true">{{ initial }}</div>
+    <div class="profile-hero-text">
+      <span class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</span>
+      <h1>Привет, {{ user.first_name|default:user.username }}!</h1>
+      <p class="muted">{{ user.email|default:"Почта не указана" }} · на сайте с {{ user.date_joined|date:"d.m.Y" }}</p>
+    </div>
+    <a class="button button-outline" href="{% url 'profile_edit' %}">{% include "includes/icon.html" with name="edit" %} Редактировать</a>
+  </div>
+
+  <div class="stat-grid">
+    <a class="stat-card" href="{% url 'order_history' %}">{% include "includes/icon.html" with name="package" %}<strong>{{ orders_count }}</strong><span>Заказов</span></a>
+    <div class="stat-card">{% include "includes/icon.html" with name="wallet" %}<strong>{{ spent|rub }}</strong><span>Сумма покупок</span></div>
+    <a class="stat-card" href="{% url 'favorites' %}">{% include "includes/icon.html" with name="heart" %}<strong>{{ favorites_count }}</strong><span>В избранном</span></a>
+    <a class="stat-card" href="{% url 'cart' %}">{% include "includes/icon.html" with name="bag" %}<strong>{{ cart_count }}</strong><span>В корзине</span></a>
+  </div>
+
+  <div class="profile-columns">
+    <div class="panel">
+      <div class="panel-head"><h2>Последние заказы</h2>{% if recent_orders %}<a class="text-link" href="{% url 'order_history' %}">Все заказы →</a>{% endif %}</div>
+      {% for order in recent_orders %}
+      <a class="order-card" href="{% url 'order_detail' order.pk %}">
+        <div><strong>Заказ №{{ order.pk }}</strong><span class="muted">{{ order.created_at|date:"d.m.Y" }}</span></div>
+        <span class="badge badge-{{ order.status }}">{{ order.get_status_display }}</span>
+        <strong class="price">{{ order.total_price|rub }}</strong>
+      </a>
+      {% empty %}
+      <div class="empty-state">{% include "includes/icon.html" with name="package" %}<p>Заказов пока нет. Выберите снаряжение в каталоге.</p><a class="button button-dark" href="{% url 'catalog' %}">Перейти в каталог</a></div>
+      {% endfor %}
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Быстрые действия</h2></div>
+      <div class="action-list">
+        <a href="{% url 'catalog' %}">{% include "includes/icon.html" with name="grid" %}<span>Каталог товаров</span>{% include "includes/icon.html" with name="arrow" %}</a>
+        <a href="{% url 'favorites' %}">{% include "includes/icon.html" with name="heart" %}<span>Избранное</span>{% include "includes/icon.html" with name="arrow" %}</a>
+        <a href="{% url 'profile_edit' %}">{% include "includes/icon.html" with name="edit" %}<span>Изменить данные</span>{% include "includes/icon.html" with name="arrow" %}</a>
+        <a href="{% url 'password_change' %}">{% include "includes/icon.html" with name="key" %}<span>Сменить пароль</span>{% include "includes/icon.html" with name="arrow" %}</a>
+      </div>
+      <form action="{% url 'logout' %}" method="post" class="logout-form">{% csrf_token %}<button class="button button-outline button-full">{% include "includes/icon.html" with name="logout" %} Выйти из аккаунта</button></form>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<article class="section container brand-page">
+  <span class="eyebrow">ФИРМЕННЫЙ СТИЛЬ</span>
+  <h1>Фирменный стиль WILD CAMP</h1>
+  <p class="lead">Палатка, горы и тёплый свет костра: логотип, цвета, шрифты и элементы интерфейса, из которых собран сайт. Страница служит справочником для дизайнеров и разработчиков.</p>
+
+  <h2 id="logo">1. Логотип</h2>
+  <p>Знак — палатка на фоне гор с оранжевым «солнцем». Он читается даже в размере 16 px, поэтому одновременно служит значком вкладки браузера.</p>
+  <div class="logo-grid">
+    <figure class="logo-tile"><img src="{% static 'img/logo/logo-full.svg' %}" alt="Логотип WILD CAMP на светлом фоне" width="300" height="64"><figcaption>Основной, для светлого фона</figcaption></figure>
+    <figure class="logo-tile logo-tile-dark"><img src="{% static 'img/logo/logo-full-light.svg' %}" alt="Логотип WILD CAMP на тёмном фоне" width="300" height="64"><figcaption>Для тёмного фона и шапки</figcaption></figure>
+    <figure class="logo-tile logo-tile-icon"><img src="{% static 'img/logo/logo-icon.svg' %}" alt="Знак WILD CAMP" width="64" height="64"><img src="{% static 'img/logo/logo-icon.svg' %}" alt="" width="32" height="32"><img src="{% static 'img/logo/logo-icon.svg' %}" alt="" width="16" height="16"><figcaption>Знак: 64, 32 и 16 px</figcaption></figure>
+  </div>
+  <ul class="rules"><li>Минимальная ширина полного логотипа — 120 px, знака — 16 px.</li><li>Охранное поле — высота знака с каждой стороны.</li><li>Нельзя менять цвета, растягивать и добавлять тени.</li></ul>
+
+  <h2 id="colors">2. Цветовая палитра</h2>
+  <p>Основа — глубокий зелёный и тёплые природные оттенки. Акцентный оранжевый используется только для главных действий.</p>
+  <h3>Светлая тема</h3>
+  <div class="swatch-grid">{% for c in palette %}<div class="swatch"><svg viewBox="0 0 160 72" role="img" aria-label="Цвет {{ c.name }} {{ c.hex }}"><rect width="160" height="72" rx="12" fill="{{ c.hex }}" stroke="#e5e2d8"/></svg><strong>{{ c.name }}</strong><code>{{ c.hex }} · RGB {{ c.rgb }}</code><span>{{ c.usage }}</span></div>{% endfor %}</div>
+  <h3>Тёмная тема</h3>
+  <div class="swatch-grid">{% for c in palette_dark %}<div class="swatch"><svg viewBox="0 0 160 72" role="img" aria-label="Цвет {{ c.name }} {{ c.hex }}"><rect width="160" height="72" rx="12" fill="{{ c.hex }}" stroke="#4a5a50"/></svg><strong>{{ c.name }}</strong><code>{{ c.hex }} · RGB {{ c.rgb }}</code><span>{{ c.usage }}</span></div>{% endfor %}</div>
+  <h3>Проверка контрастности (WCAG 2.1)</h3>
+  <p>Обычный текст должен иметь контраст не менее 4,5:1 (уровень AA). Значения посчитаны автоматически из палитры, а тесты проекта проверяют, что ни одна пара не стала хуже.</p>
+  <div class="table-wrap"><table class="info-table"><thead><tr><th>Пара цветов</th><th>Пример</th><th>Контраст</th><th>AA</th><th>AAA</th></tr></thead><tbody>
+  {% for r in contrast %}<tr><td>{{ r.label }}</td><td><svg class="contrast-sample" viewBox="0 0 84 36" role="img" aria-label="Пример текста"><rect width="84" height="36" rx="8" fill="{{ r.bg }}" stroke="#c9c5b6"/><text x="42" y="25" text-anchor="middle" font-size="18" font-weight="700" font-family="DM Sans, Arial, sans-serif" fill="{{ r.fg }}">Aa</text></svg></td><td>{{ r.ratio }}:1</td><td>{% if r.aa %}<span class="badge badge-ok">Да</span>{% else %}<span class="badge badge-muted">Нет</span>{% endif %}</td><td>{% if r.aaa %}<span class="badge badge-ok">Да</span>{% else %}<span class="badge badge-muted">Нет</span>{% endif %}</td></tr>{% endfor %}
+  </tbody></table></div>
+
+  <h2 id="type">3. Типографика</h2>
+  <p>Заголовки набраны шрифтом Manrope, основной текст — DM Sans. Оба шрифта бесплатные и поддерживают кириллицу. Размеры плавно меняются между экранами (функция <code>clamp()</code>), а на экранах от 1920 px базовый размер увеличивается до 18 и 20 px.</p>
+  <div class="type-samples"><p class="sample-h1">Открой мир</p><p class="sample-h2">Популярное снаряжение</p><p class="sample-h3">Палатка Trek 2</p><p>Двухместная палатка для походов и кемпинга. Основной текст — DM Sans, 16 px, межстрочный интервал 1,6.</p><p class="eyebrow">ПОДПИСЬ ПРОПИСНЫМИ</p></div>
+  <div class="table-wrap"><table class="info-table"><thead><tr><th>Стиль</th><th>Шрифт</th><th>Размер</th></tr></thead><tbody>{% for name, font, size, cls in type_scale %}<tr><td>{{ name }}</td><td>{{ font }}</td><td>{{ size }}</td></tr>{% endfor %}</tbody></table></div>
+
+  <h2 id="ui">4. Элементы интерфейса</h2>
+  <div class="ui-kit">
+    <div class="ui-block"><h3>Кнопки</h3><div class="ui-row"><span class="button button-dark">Основная</span><span class="button button-accent">Акцентная</span><span class="button button-outline">Контурная</span><span class="button button-dark button-small">Малая</span></div></div>
+    <div class="ui-block"><h3>Статусы</h3><div class="ui-row"><span class="badge badge-new">Новый</span><span class="badge badge-confirmed">Подтверждён</span><span class="badge badge-shipped">Отправлен</span><span class="badge badge-delivered">Доставлен</span><span class="badge badge-cancelled">Отменён</span><span class="badge badge-warn">Осталось 2</span></div></div>
+    <div class="ui-block"><h3>Сообщения</h3><div class="message success">Товар добавлен в корзину.</div><div class="message error">Недостаточно товара на складе.</div></div>
+    <div class="ui-block"><h3>Поля формы</h3><div class="form-card"><p><label for="demo-name">Имя</label><input id="demo-name" type="text" placeholder="Анна"></p><p><label for="demo-mail">Электронная почта</label><input id="demo-mail" type="email" placeholder="anna@example.com"></p></div></div>
+  </div>
+
+  <h2 id="mobile">5. Мобильная версия и темы</h2>
+  <ul class="rules"><li>На экранах до 700 px меню сворачивается в бургер, а основная навигация (каталог, избранное, корзина, профиль) выносится в нижнюю панель — до неё удобно дотянуться большим пальцем.</li><li>Фильтры каталога скрываются в раскрывающуюся панель, товары показываются по два в ряд.</li><li>Кнопка в шапке переключает светлую и тёмную темы; выбор запоминается в браузере. Без выбора сайт следует системной настройке устройства.</li><li>Все интерактивные элементы имеют видимый фокус и размер не менее 44 px.</li></ul>
+</article>
+{% endblock %}

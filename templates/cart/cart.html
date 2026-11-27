@@ -1,1 +1,23 @@
-{% extends "base.html" %}{% block content %}<section class="section container"><span class="eyebrow">ВАШ ВЫБОР</span><h1>Корзина</h1>{% for item in items %}<div class="cart-row"><div><strong>{{ item.product.name }}</strong><p class="muted">{{ item.product.price }} ₽ за шт.</p></div><form method="post" action="{% url 'update_cart' item.id %}">{% csrf_token %}<input type="number" name="quantity" min="1" max="{{ item.product.stock }}" value="{{ item.quantity }}"><button class="button button-outline">Обновить</button></form><strong>{{ item.subtotal }} ₽</strong><form method="post" action="{% url 'remove_from_cart' item.id %}">{% csrf_token %}<button class="link-button">Удалить</button></form></div>{% empty %}<p>Корзина пока пуста.</p><a class="button button-dark" href="{% url 'catalog' %}">Перейти в каталог</a>{% endfor %}{% if items %}<div class="cart-total"><h2>Итого: {{ total }} ₽</h2><a class="button button-accent" href="{% url 'checkout' %}">Оформить заказ</a></div>{% endif %}</section>{% endblock %}
+{% extends "base.html" %}
+{% load product_extras %}
+{% block content %}<section class="section container">
+<span class="eyebrow">ВАШ ВЫБОР</span><h1>Корзина</h1>
+{% if items %}
+<div class="cart-layout">
+  <div class="cart-list">
+  {% for item in items %}
+    <div class="cart-item">
+      {% if item.product.image %}<img class="cart-thumb" src="{{ item.product.image.url }}" alt="" width="96" height="72">{% else %}<span class="cart-thumb art-{{ item.product.pk|tint }}"><img src="{% category_art item.product.category %}" alt="" width="96" height="72"></span>{% endif %}
+      <div class="cart-item-main"><a class="cart-item-name" href="{{ item.product.get_absolute_url }}">{{ item.product.name }}</a><span class="muted">{{ item.product.price|rub }} за шт.</span></div>
+      <form class="qty-form" method="post" action="{% url 'update_cart' item.id %}">{% csrf_token %}<label class="sr-only" for="qty-{{ item.id }}">Количество</label><input id="qty-{{ item.id }}" type="number" name="quantity" min="1" max="{{ item.product.stock }}" value="{{ item.quantity }}"><button class="button button-outline button-small">Обновить</button></form>
+      <strong class="cart-item-sum">{{ item.subtotal|rub }}</strong>
+      <form method="post" action="{% url 'remove_from_cart' item.id %}">{% csrf_token %}<button class="link-button remove-btn">Удалить</button></form>
+    </div>
+  {% endfor %}
+  </div>
+  <aside class="summary-card"><h2>Итого</h2><div class="summary-row"><span>Товаров</span><span>{{ cart_count }}</span></div><div class="summary-row summary-total"><span>К оплате</span><strong>{{ total|rub }}</strong></div><a class="button button-accent button-full" href="{% url 'checkout' %}">Оформить заказ</a><a class="text-link" href="{% url 'catalog' %}">← Продолжить покупки</a></aside>
+</div>
+{% else %}
+<div class="empty-state">{% include "includes/icon.html" with name="bag" %}<p>Корзина пока пуста.</p><a class="button button-dark" href="{% url 'catalog' %}">Перейти в каталог</a></div>
+{% endif %}
+</section>{% endblock %}

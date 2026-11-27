@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Страница не найдена — WILD CAMP{% endblock %}
+{% block content %}
+<section class="section container narrow error-page">
+  <span class="eyebrow">ОШИБКА 404</span>
+  <h1>Страница не найдена</h1>
+  <p>Возможно, адрес введён с ошибкой или товар больше недоступен.</p>
+  <p><a class="button button-dark" href="{% url 'catalog' %}">Перейти в каталог</a></p>
+</section>
+{% endblock %}
